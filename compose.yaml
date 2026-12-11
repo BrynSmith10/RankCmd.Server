@@ -1,0 +1,7 @@
+﻿services:
+  rankcmd.server:
+    image: rankcmd.server
+    build:
+      context: .
+      dockerfile: RankCmd.Server/Dockerfile
+
