@@ -5,7 +5,31 @@ Accept: application/json
 
 ###
 
-GET {{RankCmd.Server_HostAddress}}/weatherforecast/
+GET {{RankCmd.Server_HostAddress}}/v1/chesscom/hikaru/ping
 Accept: application/json
+
+###
+
+GET {{RankCmd.Server_HostAddress}}/v1/chesscom/hikaru/exists
+Accept: application/json
+
+###
+
+GET {{RankCmd.Server_HostAddress}}/v1/chesscom/hikaru/blitz
+Accept: application/json
+
+###
+
+POST {{RankCmd.Server_HostAddress}}/v1/email/contact
+Content-Type: application/json
+
+{
+  "email": "someone@example.com",
+  "message": "Hello from the contact form!"
+}
+
+###
+
+GET {{RankCmd.Server_HostAddress}}/health
 
 ###

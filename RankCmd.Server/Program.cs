@@ -1,10 +1,37 @@
+using RankCmd.Server.ChessCom.Services;
+using System.Threading.RateLimiting;
+using RankCmd.Server.Email.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddHttpClient<IChessComService, ChessComService>(client =>
+{
+    client.BaseAddress = new Uri("https://api.chess.com/pub/");
+    // Chess.com asks API clients to send a descriptive User-Agent.
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("RankCmd.Server/1.0");
+});
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // Public contact form: allow each client IP 5 submissions per 10 minutes.
+    options.AddPolicy(EmailService.ContactRateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(10),
+                QueueLimit = 0
+            }));
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -16,8 +43,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();

@@ -17,4 +17,11 @@
       </Content>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="ChessCom\Dtos\" />
+      <Folder Include="ChessCom\Services\" />
+      <Folder Include="LeagueOfLegends\Dtos\" />
+      <Folder Include="LeagueOfLegends\Services\" />
+    </ItemGroup>
+
 </Project>
