@@ -1,0 +1,19 @@
+# Production overrides, used by the deploy workflow on the Mac Mini:
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d
+#
+# The Cloudflare Tunnel is NOT part of this project. A single shared cloudflared
+# runs separately on the Mac Mini and reaches every project over the external
+# "edge" Docker network.
+services:
+  rankcmd.server:
+    restart: unless-stopped
+    networks:
+      default: {}
+      edge:
+        # Hostname the tunnel forwards to (set as the service URL in Cloudflare).
+        # Must be unique across all projects on the edge network.
+        aliases: [rankcmd-server]
+
+networks:
+  edge:
+    external: true

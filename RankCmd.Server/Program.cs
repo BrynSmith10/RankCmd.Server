@@ -1,10 +1,24 @@
 using RankCmd.Server.ChessCom.Services;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 using RankCmd.Server.Email.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+// In production, requests arrive through a Cloudflare Tunnel, so the TCP peer is the
+// cloudflared container, not the visitor. Cloudflare puts the visitor's real IP in
+// CF-Connecting-IP; use it as RemoteIpAddress so per-IP rate limiting and logs work.
+// Trusting any sender is safe only because port 8080 is bound to 127.0.0.1 (see
+// compose.yaml): the tunnel is the only way in from outside this machine.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardedForHeaderName = "CF-Connecting-IP";
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 builder.Services.AddControllers();
 builder.Services.AddHttpClient<IChessComService, ChessComService>(client =>
@@ -34,6 +48,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();
+
+// Must run first so everything after it sees the visitor's real IP and scheme.
+app.UseForwardedHeaders();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

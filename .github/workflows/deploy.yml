@@ -14,6 +14,9 @@ jobs:
   deploy:
     runs-on: self-hosted
     timeout-minutes: 20
+    env:
+      # Every docker compose command below uses the production overrides.
+      COMPOSE_FILE: compose.yaml:compose.prod.yaml
 
     steps:
       - name: Check out code
