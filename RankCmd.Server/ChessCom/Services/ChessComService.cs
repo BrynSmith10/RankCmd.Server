@@ -33,36 +33,11 @@ public class ChessComService(HttpClient httpClient, ILogger<ChessComService> log
         // inside one, so any of these can be missing. Never fall back from peak to current (or the other way):
         // answering "peak" with the current rating would be wrong, so report it as not rated instead.
         var gameStats = stats.For(rankType);
-        var name = username.Trim();
+        int? rating = peak ? gameStats?.Best?.Rating : gameStats?.Last?.Rating;
 
-        if (peak && gameStats?.Best is { } best)
-        {
-            return Found(new ChessComRankDto
-            {
-                Username = name,
-                RankType = rankType,
-                Peak = true,
-                Rating = best.Rating,
-                Date = best.DateUtc,
-                Game = best.Game
-            });
-        }
-
-        if (!peak && gameStats?.Last is { } last)
-        {
-            return Found(new ChessComRankDto
-            {
-                Username = name,
-                RankType = rankType,
-                Peak = false,
-                Rating = last.Rating,
-                Date = last.DateUtc
-            });
-        }
-
-        return new ChessComRankResult(ChessComRankStatus.NotRated);
-
-        static ChessComRankResult Found(ChessComRankDto rank) => new(ChessComRankStatus.Found, rank);
+        return rating is null
+            ? new ChessComRankResult(ChessComRankStatus.NotRated)
+            : new ChessComRankResult(ChessComRankStatus.Found, rating);
     }
 
     /// <summary>GET player/{username}/stats. Returns null if the player doesn't exist.</summary>

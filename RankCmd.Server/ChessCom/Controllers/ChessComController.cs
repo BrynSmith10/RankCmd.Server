@@ -38,7 +38,7 @@ public class ChessComController(IChessComService chessComService) : ControllerBa
             var result = await chessComService.GetRankAsync(username, rankType, peak, cancellationToken);
             return result.Status switch
             {
-                ChessComRankStatus.Found => Ok(result.Rank),
+                ChessComRankStatus.Found => Ok(result.Rating),
                 ChessComRankStatus.PlayerNotFound => Problem(
                     statusCode: StatusCodes.Status404NotFound,
                     title: "Player not found.",

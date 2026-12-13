@@ -14,13 +14,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="224e024f-98a5-4367-b650-eb41efa94cda" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.RankCmd.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.RankCmd.Server/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RankCmd.Server/ChessCom/Controllers/ChessComController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RankCmd.Server/ChessCom/Controllers/ChessComController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RankCmd.Server/ChessCom/Services/ChessComService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RankCmd.Server/ChessCom/Services/ChessComService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RankCmd.Server/ChessCom/Services/IChessComService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RankCmd.Server/ChessCom/Services/IChessComService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RankCmd.Server/RankCmd.Server.http" beforeDir="false" afterPath="$PROJECT_DIR$/RankCmd.Server/RankCmd.Server.http" afterDir="false" />
-    </list>
+    <list default="true" id="224e024f-98a5-4367-b650-eb41efa94cda" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -50,27 +44,28 @@
     <setting file="file://$PROJECT_DIR$/RankCmd.Server/LeagueOfLegends/Controllers/LeagueOfLegendsController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/RankCmd.Server/Riot/Player/Controllers/RiotPlayerControllers.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/RankCmd.Server/Riot/Player/Services/RiotPlayerServices.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/brynsmith/Development/RankCmd/RankCmd.Server/RankCmd.Server/ChessCom/Controllers/ChessComController.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4851120646290696" />
-      <entry key="MS500" value="2.458468955527648" />
-      <entry key="S2" value="3.794146455027944" />
-      <entry key="S5" value="4.425629495192274" />
-      <entry key="S10" value="4.6942550899958295" />
-      <entry key="S30" value="4.8936027471224435" />
-      <entry key="S60" value="4.946217024033579" />
-      <entry key="M2" value="4.973377226711084" />
-      <entry key="M5" value="5.172127223271761" />
-      <entry key="M10" value="6.55352401064716" />
-      <entry key="M15" value="8.295232977448766" />
-      <entry key="M30" value="12.157008647433045" />
-      <entry key="H1" value="15.661296220974771" />
-      <entry key="H2" value="18.215879028399403" />
-      <entry key="H4" value="21.347414010342412" />
-      <entry key="D1" value="41.16694911296828" />
-      <entry key="W1" value="57.73900917746218" />
+      <entry key="MS100" value="1.0109093139299408" />
+      <entry key="MS500" value="1.7574074434712819" />
+      <entry key="S2" value="4.33183807386107" />
+      <entry key="S5" value="6.101006254500695" />
+      <entry key="S10" value="6.955696991395583" />
+      <entry key="S30" value="7.628076062473504" />
+      <entry key="S60" value="7.810874277892604" />
+      <entry key="M2" value="7.910108581728569" />
+      <entry key="M5" value="8.300957387929907" />
+      <entry key="M10" value="9.659343089668035" />
+      <entry key="M15" value="11.33274214384352" />
+      <entry key="M30" value="15.714108045943355" />
+      <entry key="H1" value="20.477454102903817" />
+      <entry key="H2" value="24.259689102302268" />
+      <entry key="H4" value="28.168819162586537" />
+      <entry key="D1" value="48.77925958433802" />
+      <entry key="W1" value="65.6610221725782" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -79,36 +74,36 @@
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
-      <entry key="S60" value="2.64E-319" />
-      <entry key="M2" value="5.138017658848907E-160" />
-      <entry key="M5" value="1.9245014250839935E-64" />
-      <entry key="M10" value="1.3872640069878514E-32" />
-      <entry key="M15" value="5.773503219681476E-22" />
-      <entry key="M30" value="2.4028115239613516E-11" />
-      <entry key="H1" value="4.9018481453033164E-6" />
-      <entry key="H2" value="0.0022140117762341083" />
-      <entry key="H4" value="0.047053286561451906" />
-      <entry key="D1" value="0.6008485173931228" />
-      <entry key="W1" value="0.9298116837988643" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="5.663574182219157E-163" />
+      <entry key="M5" value="1.2625141006669267E-65" />
+      <entry key="M10" value="3.553187443221823E-33" />
+      <entry key="M15" value="2.328513422772618E-22" />
+      <entry key="M30" value="1.5259467299917835E-11" />
+      <entry key="H1" value="3.906336813424806E-6" />
+      <entry key="H2" value="0.0019764454997355223" />
+      <entry key="H4" value="0.0444572322545559" />
+      <entry key="D1" value="0.5951919795268652" />
+      <entry key="W1" value="0.928556111814505" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4377826610622488" />
-      <entry key="MS500" value="2.443229040697402" />
-      <entry key="S2" value="3.788048828950376" />
-      <entry key="S5" value="4.42272967659258" />
-      <entry key="S10" value="4.692705664637773" />
-      <entry key="S30" value="4.893061499724038" />
-      <entry key="S60" value="4.945943121215165" />
-      <entry key="M2" value="4.973239411424915" />
-      <entry key="M5" value="5.1720549119431185" />
-      <entry key="M10" value="6.553393160006694" />
-      <entry key="M15" value="8.295055641720054" />
-      <entry key="M30" value="12.156815506458726" />
-      <entry key="H1" value="15.661156477669667" />
-      <entry key="H2" value="18.218004142283277" />
-      <entry key="H4" value="21.39441690967437" />
-      <entry key="D1" value="41.7677841764744" />
-      <entry key="W1" value="58.6688180841227" />
+      <entry key="MS100" value="0.9833370628948102" />
+      <entry key="MS500" value="1.7414857144904599" />
+      <entry key="S2" value="4.3073988929552165" />
+      <entry key="S5" value="6.0856598456630095" />
+      <entry key="S10" value="6.946743379269377" />
+      <entry key="S30" value="7.624764786711664" />
+      <entry key="S60" value="7.8091748688228515" />
+      <entry key="M2" value="7.90924755121167" />
+      <entry key="M5" value="8.30060558073875" />
+      <entry key="M10" value="9.659135588768578" />
+      <entry key="M15" value="11.33255453049453" />
+      <entry key="M30" value="15.713927291795429" />
+      <entry key="H1" value="20.477313678926347" />
+      <entry key="H2" value="24.261571655099097" />
+      <entry key="H4" value="28.213221519982394" />
+      <entry key="D1" value="49.3744370252551" />
+      <entry key="W1" value="66.5895753379473" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -239,7 +234,8 @@
     <MESSAGE value="Makes mac mini work." />
     <MESSAGE value="Makes player work." />
     <MESSAGE value="Adds CORS Stuff." />
-    <option name="LAST_COMMIT_MESSAGE" value="Adds CORS Stuff." />
+    <MESSAGE value="Makes Chess commands work." />
+    <option name="LAST_COMMIT_MESSAGE" value="Makes Chess commands work." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
