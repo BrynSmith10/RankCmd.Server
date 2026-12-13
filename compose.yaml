@@ -1,10 +1,17 @@
+# Fixed project name so deploys always replace the same containers, no matter
+# what directory the GitHub runner checks the repo out into.
+name: rankcmd-server
+
 services:
   rankcmd.server:
     image: rankcmd.server
     build:
       context: .
       dockerfile: RankCmd.Server/Dockerfile
+    restart: unless-stopped
     ports:
-      # Bound to localhost only: the public reaches the server through the
-      # Cloudflare Tunnel, never directly over the home network.
-      - "127.0.0.1:8080:8080"
+      # Host port 5100 -> container port 8080. Each project on the Mac mini gets its
+      # own host port; Cloudflare Tunnel routes this project's hostname to
+      # http://localhost:5100. Bound to 127.0.0.1 so it's only reachable through the
+      # tunnel, never directly over the home network.
+      - "127.0.0.1:5100:8080"

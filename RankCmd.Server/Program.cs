@@ -7,10 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-// In production, requests arrive through a Cloudflare Tunnel, so the TCP peer is the
-// cloudflared container, not the visitor. Cloudflare puts the visitor's real IP in
+// In production, requests arrive through a Cloudflare Tunnel, so the TCP peer is
+// cloudflared, not the visitor. Cloudflare puts the visitor's real IP in
 // CF-Connecting-IP; use it as RemoteIpAddress so per-IP rate limiting and logs work.
-// Trusting any sender is safe only because port 8080 is bound to 127.0.0.1 (see
+// Trusting any sender is safe only because the host port is bound to 127.0.0.1 (see
 // compose.yaml): the tunnel is the only way in from outside this machine.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
