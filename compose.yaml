@@ -9,6 +9,9 @@ services:
       context: .
       dockerfile: RankCmd.Server/Dockerfile
     restart: unless-stopped
+    environment:
+      # Comes from the RIOT_API_KEY GitHub secret (see deploy.yml).
+      Riot__ApiKey: ${RIOT_API_KEY}
     ports:
       # Host port 5100 -> container port 8080. Each project on the Mac mini gets its
       # own host port; Cloudflare Tunnel routes this project's hostname to
