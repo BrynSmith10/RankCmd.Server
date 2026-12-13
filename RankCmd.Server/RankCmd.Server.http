@@ -25,6 +25,19 @@ Accept: application/json
 
 ###
 
+GET {{RankCmd.Server_HostAddress}}/v1/riot/Hide%20on%20bush/KR1/exists
+Accept: application/json
+
+###
+
+GET {{RankCmd.Server_HostAddress}}/v1/lol/kr/Hide%20on%20bush/KR1/solo
+
+###
+
+GET {{RankCmd.Server_HostAddress}}/v1/lol/kr/Hide%20on%20bush/KR1/flex
+
+###
+
 POST {{RankCmd.Server_HostAddress}}/v1/email/contact
 Content-Type: application/json
 

@@ -2,6 +2,8 @@ using RankCmd.Server.ChessCom.Services;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using RankCmd.Server.Email.Services;
+using RankCmd.Server.Riot.LeagueOfLegends.Services;
+using RankCmd.Server.Riot.Player.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +41,19 @@ builder.Services.AddHttpClient<IChessComService, ChessComService>(client =>
     client.BaseAddress = new Uri("https://api.chess.com/pub/");
     // Chess.com asks API clients to send a descriptive User-Agent.
     client.DefaultRequestHeaders.UserAgent.ParseAdd("RankCmd.Server/1.0");
+});
+// Riot:ApiKey comes from user-secrets locally and the RIOT_API_KEY GitHub secret in production.
+var riotApiKey = builder.Configuration["Riot:ApiKey"] ?? "";
+builder.Services.AddHttpClient<IRiotPlayerService, RiotPlayerService>(client =>
+{
+    // account-v1 answers for every player from any regional route; americas is closest to the server.
+    client.BaseAddress = new Uri("https://americas.api.riotgames.com/");
+    client.DefaultRequestHeaders.Add("X-Riot-Token", riotApiKey);
+});
+builder.Services.AddHttpClient<ILeagueOfLegendsService, LeagueOfLegendsService>(client =>
+{
+    // No BaseAddress: league-v4 lives on the player's platform (na1, euw1, ...), so each call builds its own URL.
+    client.DefaultRequestHeaders.Add("X-Riot-Token", riotApiKey);
 });
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddRateLimiter(options =>
