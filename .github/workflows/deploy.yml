@@ -1,0 +1,40 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push cancels an in-progress one.
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Build and start container
+        run: docker compose up -d --build --remove-orphans
+
+      - name: Wait for health check
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/health > /dev/null; then
+              echo "Server is healthy."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Server did not become healthy in time."
+          docker compose logs --tail=100
+          exit 1
+
+      - name: Clean up old images
+        if: always()
+        run: docker image prune -f

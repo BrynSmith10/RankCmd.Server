@@ -1,7 +1,9 @@
-﻿services:
+services:
   rankcmd.server:
     image: rankcmd.server
     build:
       context: .
       dockerfile: RankCmd.Server/Dockerfile
-
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
