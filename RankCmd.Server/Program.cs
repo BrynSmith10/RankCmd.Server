@@ -21,6 +21,19 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 });
 
 builder.Services.AddControllers();
+
+// The site (rankcmd.com, a different origin) calls the API from the browser for "Check player". Without CORS
+// headers the browser hides every response, including 404s and 429s. Plain GETs only: nothing here uses cookies,
+// and the contact endpoint stays same-origin. Retry-After is exposed so the site can say how long to wait.
+const string SiteCorsPolicy = "Site";
+var siteOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(SiteCorsPolicy, policy => policy
+        .WithOrigins(siteOrigins)
+        .WithMethods("GET")
+        .WithExposedHeaders("Retry-After"));
+});
 builder.Services.AddHttpClient<IChessComService, ChessComService>(client =>
 {
     client.BaseAddress = new Uri("https://api.chess.com/pub/");
@@ -59,6 +72,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Before the rate limiter, so its 429s carry CORS headers too.
+app.UseCors(SiteCorsPolicy);
 
 app.UseRateLimiter();
 app.UseAuthorization();
