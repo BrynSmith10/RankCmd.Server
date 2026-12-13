@@ -20,8 +20,7 @@
     <ItemGroup>
       <Folder Include="ChessCom\Dtos\" />
       <Folder Include="ChessCom\Services\" />
-      <Folder Include="LeagueOfLegends\Dtos\" />
-      <Folder Include="LeagueOfLegends\Services\" />
+      <Folder Include="Riot\Player\Repositories\" />
     </ItemGroup>
 
 </Project>

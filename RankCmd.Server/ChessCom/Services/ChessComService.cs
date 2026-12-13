@@ -1,14 +1,26 @@
+using System.Net;
+
 namespace RankCmd.Server.ChessCom.Services;
 
 public class ChessComService(HttpClient httpClient, ILogger<ChessComService> logger) : IChessComService
 {
-    public Task<bool> CheckPlayerAsync(string username, CancellationToken cancellationToken = default)
+    public async Task<bool> CheckPlayerAsync(string username, CancellationToken cancellationToken = default)
     {
-        // TODO: Call GET player/{username} on the Chess.com API.
-        //       200 -> true, 404 -> false, anything else -> log and throw.
-        logger.LogDebug("CheckPlayerAsync called for {Username} (placeholder, not calling Chess.com yet)", username);
-        _ = httpClient;
+        // GET player/{username}/stats: 200 -> exists, 404 -> doesn't exist, anything else -> log and throw.
+        // Only the status code matters here, so don't wait for (or buffer) the body.
+        var path = $"player/{Uri.EscapeDataString(username.Trim().ToLowerInvariant())}/stats";
+        using var response = await httpClient.GetAsync(path, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
 
-        return Task.FromResult(true);
+        if (response.IsSuccessStatusCode)
+            return true;
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+            return false;
+
+        logger.LogWarning(
+            "Chess.com returned {StatusCode} when checking player {Username}",
+            (int)response.StatusCode, username);
+        response.EnsureSuccessStatusCode(); // throws HttpRequestException
+        return false; // unreachable
     }
 }
